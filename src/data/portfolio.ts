@@ -1,8 +1,7 @@
-import globe from "@/assets/work/globe-pulse.jpg";
-import hands from "@/assets/work/particle-hands.jpg";
-import wordflow from "@/assets/work/wordflow.jpg";
-import smartbiz from "@/assets/work/smartbiz.jpg";
-import myplanpal from "@/assets/work/myplanpal.jpg";
+import hands from "@/assets/work/particle-hands.webp";
+import wordflow from "@/assets/work/wordflow.webp";
+import smartbiz from "@/assets/work/smartbiz.webp";
+import myplanpal from "@/assets/work/myplanpal.webp";
 
 // All site content lives here.
 
@@ -24,7 +23,8 @@ export interface Project {
   pipeline: { step: string; detail: string }[];
   stack: string;
   source: string;
-  /** Leave out to show the packet diagram instead. */
+  /** An interactive demo, shown in place of an image. */
+  visual?: "globe" | "packet";
   image?: { src: string; width: number; height: number; alt: string };
 }
 
@@ -42,13 +42,13 @@ export const projects: Project[] = [
     ],
     stack: "TypeScript, React, WebGL, react-globe.gl, Deno edge functions",
     source: "https://github.com/ekanemmichael/globe-pulse",
-    image: { src: globe, width: 1036, height: 900, alt: "Pulse Earth: a 3D globe with arcs and pulse rings marking live news signals" },
+    visual: "globe",
   },
   {
     name: "Particle Hands",
     kind: "Computer vision and physics simulation",
     summary:
-      "Bend a neural network with your bare hands. On-device landmark detection drives a spring-damper simulation: a fist pulls nodes in, an open palm scatters them. The hero of this page runs an adapted version of its engine.",
+      "Bend a neural network with your bare hands. On-device landmark detection drives a spring-damper simulation: a fist pulls nodes in, an open palm scatters them. The particles at the top of this page answer to the same pull and scatter forces.",
     pipeline: [
       { step: "Capture", detail: "Webcam stream, processed entirely in the browser" },
       { step: "Infer", detail: "MediaPipe HandLandmarker tracks two hands on the GPU delegate" },
@@ -102,6 +102,7 @@ export const projects: Project[] = [
     ],
     stack: "C++20, Java 25, CMake, Maven, JUnit",
     source: "https://github.com/ekanemmichael/hil-testlab",
+    visual: "packet",
   },
 ];
 
@@ -110,7 +111,7 @@ export const alsoBuilt = [
     name: "MyPlanPal",
     detail: "Two-sided marketplace for event vendors, with search by city and category, bookings, and role-based dashboards for clients, vendors and admins.",
     stack: "TypeScript, React, React Query",
-    image: { src: myplanpal, width: 918, height: 850, alt: "MyPlanPal home page with a vendor search" },
+    image: { src: myplanpal, width: 560, height: 519, alt: "MyPlanPal home page with a vendor search" },
   },
   {
     name: "Bestower Vision",

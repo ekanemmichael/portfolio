@@ -3,10 +3,14 @@ import { Hero } from "./components/Hero";
 import { Work } from "./components/Work";
 import { Experience } from "./components/Experience";
 import { Contact } from "./components/Contact";
+import { useReveal } from "./hooks/useReveal";
 
-const App = () => (
+const App = () => {
+  useReveal();
+
+  return (
   <>
-    <a href="#work" className="btn sr-only bg-white text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60]">
+    <a href="#work" className="btn sr-only bg-fg text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60]">
       Skip to work
     </a>
     <Header />
@@ -17,6 +21,7 @@ const App = () => (
     </main>
     <Contact />
   </>
-);
+  );
+};
 
 export default App;

@@ -20,7 +20,7 @@
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@ekanemmichael" />
+    <meta name="twitter:site" content="@realekanem_" />
     <meta name="twitter:title" content="Michael Ekanem | Product Engineer" />
     <meta name="twitter:description" content="Product engineer in Lagos, Nigeria. Real-time systems, computer vision and full-stack products, from protocol to pixel." />
     <meta name="twitter:image" content="https://ekanem.online/og.jpg" />
@@ -28,13 +28,41 @@
     <!-- Canonical -->
     <link rel="canonical" href="https://ekanem.online/" />
     
+    <link rel="preload" as="image" type="image/webp" href="/src/assets/logo-sprite.webp" />
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Michael Ekanem",
+        "url": "https://ekanem.online/",
+        "jobTitle": "Product Engineer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+        "sameAs": [
+          "https://github.com/ekanemmichael",
+          "https://www.linkedin.com/in/michael-ekanemstemxnigeria",
+          "https://x.com/realekanem_"
+        ]
+      }
+    </script>
+
     <!-- Theme -->
     <meta name="theme-color" content="#000000" />
+    <script>
+      // Runs before first paint, so a saved theme never flashes
+      (function (root) {
+        var theme;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        if (theme === "light") document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("motion");
+      })(document.documentElement);
+    </script>
   </head>
   <body>
     <div id="root"></div>
