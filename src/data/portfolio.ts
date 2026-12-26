@@ -1,4 +1,3 @@
-import hands from "@/assets/work/particle-hands.webp";
 import wordflow from "@/assets/work/wordflow.webp";
 import stemx from "@/assets/work/stemx-academy.webp";
 import lynkyou from "@/assets/work/lynkyou.webp";
@@ -29,7 +28,7 @@ export interface Project {
   /** Public code, when there is any. */
   source?: string;
   /** An interactive demo, shown in place of an image. */
-  visual?: "globe" | "packet";
+  visual?: "globe" | "hands" | "packet";
   image?: { src: string; width: number; height: number; alt: string };
 }
 
@@ -65,19 +64,34 @@ export const projects: Project[] = [
     image: { src: stemx, width: 1440, height: 900, alt: "STEMx Academy home page: a robot on a grid waits for the missing code block that takes it to a star" },
   },
   {
+    name: "HIL Test Lab",
+    kind: "Embedded systems and protocol design",
+    summary:
+      "Groundwork for a low-cost hardware-in-the-loop test rig. The first milestone is a binary wire protocol with matching C++ and Java codecs, each proven against the other’s output.",
+    pipeline: [
+      { step: "Serialise", detail: "Fixed 16-byte little-endian packet with hardware timestamp" },
+      { step: "Protect", detail: "CRC-16/CCITT-FALSE over bytes 0 to 13" },
+      { step: "Frame", detail: "COBS encoding with a zero-byte delimiter, 18 bytes at most" },
+      { step: "Verify", detail: "Shared test vector and cross-language interop tests" },
+    ],
+    stack: "C++20, Java 25, CMake, Maven, JUnit",
+    source: "https://github.com/ekanemmichael/hil-testlab",
+    visual: "packet",
+  },
+  {
     name: "Particle Hands",
     kind: "Computer vision and physics simulation",
     summary:
       "Bend a neural network with your bare hands. On-device landmark detection drives a spring-damper simulation: a fist pulls nodes in, an open palm scatters them. The particles at the top of this page answer to the same pull and scatter forces.",
     pipeline: [
       { step: "Capture", detail: "Webcam stream, processed entirely in the browser" },
-      { step: "Infer", detail: "MediaPipe HandLandmarker tracks two hands on the GPU delegate" },
+      { step: "Infer", detail: "MediaPipe HandLandmarker tracks 21 points on each of two hands" },
       { step: "Classify", detail: "Smoothed palm position and fist or open-palm gesture" },
       { step: "Simulate", detail: "Force falloff, spring stiffness and damping per node" },
     ],
     stack: "TypeScript, React, MediaPipe Tasks Vision, WebAssembly, Canvas 2D",
     source: "https://github.com/ekanemmichael/GPU-Particles",
-    image: { src: hands, width: 1440, height: 900, alt: "Particle Hands: a glowing layered neural network with force, reach and snap-back controls" },
+    visual: "hands",
   },
   {
     name: "lynkYOU",
@@ -109,21 +123,6 @@ export const projects: Project[] = [
     source: "https://github.com/ekanemmichael/wordflowai",
     image: { src: wordflow, width: 1440, height: 900, alt: "WordFlow display screen showing John 3:16" },
   },
-  {
-    name: "HIL Test Lab",
-    kind: "Embedded systems and protocol design",
-    summary:
-      "Groundwork for a low-cost hardware-in-the-loop test rig. The first milestone is a binary wire protocol with matching C++ and Java codecs, each proven against the other’s output.",
-    pipeline: [
-      { step: "Serialise", detail: "Fixed 16-byte little-endian packet with hardware timestamp" },
-      { step: "Protect", detail: "CRC-16/CCITT-FALSE over bytes 0 to 13" },
-      { step: "Frame", detail: "COBS encoding with a zero-byte delimiter, 18 bytes at most" },
-      { step: "Verify", detail: "Shared test vector and cross-language interop tests" },
-    ],
-    stack: "C++20, Java 25, CMake, Maven, JUnit",
-    source: "https://github.com/ekanemmichael/hil-testlab",
-    visual: "packet",
-  },
 ];
 
 export const alsoBuilt = [
@@ -152,18 +151,12 @@ export const packet = [
   { field: "crc16", bytes: ["d6", "6a"], note: "0x6AD6" },
 ];
 
+// Kept short on purpose: the CV has the rest
 export const roles = [
-  { role: "Technical Learning and Innovation Specialist", company: "Metcore Digital Technologies", period: "2025 to now", detail: "AI and robotics projects in Python and ROS, and training for technical teams." },
-  { role: "Executive Director", company: "STEMx NG", period: "2025 to now", detail: "Lead a STEM, AI and robotics education company. Built its learning platform, STEMx Academy." },
-  { role: "Chief Principal Consultant, STEM", company: "Imperial Gate Schools", period: "2026 to now", detail: "STEM strategy, robotics curricula and staff training across the school." },
-  { role: "Lead Software Engineer", company: "EnGen Foundation", period: "2024 to 2026", detail: "Seasonal role leading software for the foundation’s technology initiatives." },
-  { role: "Director of Information Technology", company: "Whistles Children’s School", period: "2024 to 2025", detail: "Ran school IT and taught Arduino robotics. Students won the People’s Choice Award at the STEMite Zone Fair." },
-  { role: "Dream Developer", company: "Moniepoint Group", period: "2024 to 2025", detail: "Apprenticeship in engineering and software infrastructure." },
-  { role: "Lead Instructor", company: "STEMx NG", period: "2021 to 2024", detail: "Taught robotics, coding, IoT and physical computing across partner schools." },
+  { role: "Technical Learning and Innovation Specialist", company: "Metcore Digital Technologies", period: "2025 to now" },
+  { role: "Executive Director", company: "STEMx NG", period: "2025 to now" },
+  { role: "Lead Software Engineer", company: "EnGen Foundation", period: "2024 to 2026" },
+  { role: "Dream Developer, apprenticeship", company: "Moniepoint Group", period: "2024 to 2025" },
 ];
 
-export const education = [
-  { degree: "MEng, Computer Software Engineering", school: "University of the People", period: "2025 to 2027, in progress" },
-  { degree: "BSc, Artificial Intelligence", school: "Miva Open University", period: "Since 2026, in progress" },
-  { degree: "B.Ed Tech, Science and Technology Education", school: "University of Lagos", period: "2020 to 2025" },
-];
+export const studies = "Studying for an MEng in Computer Software Engineering and a BSc in Artificial Intelligence.";

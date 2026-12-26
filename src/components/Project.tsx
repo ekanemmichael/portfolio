@@ -4,6 +4,7 @@ import type { Project as ProjectData } from "@/data/portfolio";
 import { useCanvas } from "@/hooks/useCanvas";
 import { createPipe } from "@/lib/pipe";
 import { Globe } from "./Globe";
+import { Hands } from "./Hands";
 import { Packet } from "./Packet";
 import { Tilt } from "./Tilt";
 import { Title } from "./Title";
@@ -21,7 +22,7 @@ const Pipe = () => (
 );
 
 export const Project = ({ project: p }: { project: ProjectData }) => {
-  // The globe reports which step it is acting out
+  // The globe and the hand demo report which step they are acting out
   const [stage, setStage] = useState<number | null>(null);
 
   return (
@@ -30,6 +31,7 @@ export const Project = ({ project: p }: { project: ProjectData }) => {
       <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-12">
         <div data-reveal="zoom" className="min-w-0 lg:col-span-8">
           {p.visual === "globe" && <Globe onStage={setStage} />}
+          {p.visual === "hands" && <Hands onStage={setStage} />}
           {p.visual === "packet" && <Packet />}
           {p.image && (
             <Tilt>
@@ -40,7 +42,7 @@ export const Project = ({ project: p }: { project: ProjectData }) => {
             </Tilt>
           )}
         </div>
-        <div data-reveal="rise" className={`flex flex-col lg:col-span-4 ${p.visual === "globe" ? "lg:justify-center" : ""}`}>
+        <div data-reveal="rise" className={`flex flex-col lg:col-span-4 ${p.visual === "globe" || p.visual === "hands" ? "lg:justify-center" : ""}`}>
           <p className="text-xl font-semibold leading-snug">{p.kind}</p>
           <p className="mt-4 text-[17px] leading-relaxed text-fg/80">{p.summary}</p>
           <p className="mt-6 leading-relaxed text-fg/70">{p.stack}</p>
