@@ -1,6 +1,7 @@
 import hands from "@/assets/work/particle-hands.webp";
 import wordflow from "@/assets/work/wordflow.webp";
-import smartbiz from "@/assets/work/smartbiz.webp";
+import stemx from "@/assets/work/stemx-academy.webp";
+import lynkyou from "@/assets/work/lynkyou.webp";
 import myplanpal from "@/assets/work/myplanpal.webp";
 
 // All site content lives here.
@@ -8,6 +9,7 @@ import myplanpal from "@/assets/work/myplanpal.webp";
 export const profile = {
   name: "Michael Ekanem",
   email: "ekanemmichael100@gmail.com",
+  cv: "/Michael-Ekanem-CV.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/ekanemmichael" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/michael-ekanemstemxnigeria" },
@@ -22,7 +24,10 @@ export interface Project {
   /** The system, in the order data moves through it. */
   pipeline: { step: string; detail: string }[];
   stack: string;
-  source: string;
+  /** The running product, when there is one. */
+  live?: string;
+  /** Public code, when there is any. */
+  source?: string;
   /** An interactive demo, shown in place of an image. */
   visual?: "globe" | "packet";
   image?: { src: string; width: number; height: number; alt: string };
@@ -45,6 +50,21 @@ export const projects: Project[] = [
     visual: "globe",
   },
   {
+    name: "STEMx Academy",
+    kind: "AI-assisted learning platform",
+    summary:
+      "Children from K1 to K12 learn coding, AI and robotics by building things that work. They program virtual boards in the browser, and an AI mentor gives hints before answers.",
+    pipeline: [
+      { step: "Unlock", detail: "Lessons open in order, enforced by PostgreSQL functions and row-level security" },
+      { step: "Practise", detail: "An Arduino simulator and real Python through Pyodide, both running client-side" },
+      { step: "Tutor", detail: "Edge function screens messages, adapts to the learner’s grade and blocks quiz answers" },
+      { step: "Grade", detail: "Quizzes scored on the server, so answer keys never reach the browser" },
+    ],
+    stack: "TypeScript, React 19, PostgreSQL, Supabase, Blockly, Pyodide, Cloudflare Workers",
+    live: "https://stemx.academy",
+    image: { src: stemx, width: 1440, height: 900, alt: "STEMx Academy home page: a robot on a grid waits for the missing code block that takes it to a star" },
+  },
+  {
     name: "Particle Hands",
     kind: "Computer vision and physics simulation",
     summary:
@@ -60,6 +80,21 @@ export const projects: Project[] = [
     image: { src: hands, width: 1440, height: 900, alt: "Particle Hands: a glowing layered neural network with force, reach and snap-back controls" },
   },
   {
+    name: "lynkYOU",
+    kind: "Link-in-bio product on the edge",
+    summary:
+      "Creators build a page, claim their name and share one link for everything they make. A single Cloudflare Worker serves the app, the API and every public page.",
+    pipeline: [
+      { step: "Sign in", detail: "Google or emailed one-time codes, stored only as hashes and rate limited" },
+      { step: "Claim", detail: "Each handle is unique and checked against the D1 database" },
+      { step: "Publish", detail: "Pages saved to D1 and live at lynkyou.page/name" },
+      { step: "Share", detail: "HTMLRewriter puts each creator’s name and photo into link previews" },
+    ],
+    stack: "TypeScript, React, Cloudflare Workers, D1, HTMLRewriter, Google sign-in",
+    live: "https://lynkyou.page",
+    image: { src: lynkyou, width: 1440, height: 900, alt: "lynkYOU home page with the headline Show up in your own way" },
+  },
+  {
     name: "WordFlow",
     kind: "Streaming speech recognition with an LLM",
     summary:
@@ -73,21 +108,6 @@ export const projects: Project[] = [
     stack: "TypeScript, React 19, TanStack Start, OpenAI API, Zod, Cloudflare Workers",
     source: "https://github.com/ekanemmichael/wordflowai",
     image: { src: wordflow, width: 1440, height: 900, alt: "WordFlow display screen showing John 3:16" },
-  },
-  {
-    name: "SmartBiz",
-    kind: "Multi-tenant SaaS platform",
-    summary:
-      "Invoicing, quotes, expenses, CRM and inventory for Nigerian small businesses. Tenant isolation is enforced in the database, not only in the interface.",
-    pipeline: [
-      { step: "Authenticate", detail: "Email and Google sign-in with role-based access control" },
-      { step: "Isolate", detail: "PostgreSQL row-level security on business data" },
-      { step: "Process", detail: "Edge functions with HMAC-SHA512 webhook signature checks" },
-      { step: "Deliver", detail: "Queued email with a dead-letter queue, AI replies streamed over SSE" },
-    ],
-    stack: "TypeScript, React, PostgreSQL, Supabase, Deno edge functions, Docker",
-    source: "https://github.com/ekanemmichael/smartbizpartners",
-    image: { src: smartbiz, width: 1440, height: 900, alt: "SmartBiz landing page with a sample revenue dashboard" },
   },
   {
     name: "HIL Test Lab",
@@ -132,20 +152,18 @@ export const packet = [
   { field: "crc16", bytes: ["d6", "6a"], note: "0x6AD6" },
 ];
 
-export const job = {
-  role: "Senior Front-End Developer",
-  company: "STEMx NG",
-  period: "2022 to 2024",
-  points: [
-    "Led front-end architecture for education products",
-    "Led the JavaScript to TypeScript migration",
-    "Built a component library shared across internal products",
-    "Mentored junior developers on React",
-  ],
-};
+export const roles = [
+  { role: "Technical Learning and Innovation Specialist", company: "Metcore Digital Technologies", period: "2025 to now", detail: "AI and robotics projects in Python and ROS, and training for technical teams." },
+  { role: "Executive Director", company: "STEMx NG", period: "2025 to now", detail: "Lead a STEM, AI and robotics education company. Built its learning platform, STEMx Academy." },
+  { role: "Chief Principal Consultant, STEM", company: "Imperial Gate Schools", period: "2026 to now", detail: "STEM strategy, robotics curricula and staff training across the school." },
+  { role: "Lead Software Engineer", company: "EnGen Foundation", period: "2024 to 2026", detail: "Seasonal role leading software for the foundation’s technology initiatives." },
+  { role: "Director of Information Technology", company: "Whistles Children’s School", period: "2024 to 2025", detail: "Ran school IT and taught Arduino robotics. Students won the People’s Choice Award at the STEMite Zone Fair." },
+  { role: "Dream Developer", company: "Moniepoint Group", period: "2024 to 2025", detail: "Apprenticeship in engineering and software infrastructure." },
+  { role: "Lead Instructor", company: "STEMx NG", period: "2021 to 2024", detail: "Taught robotics, coding, IoT and physical computing across partner schools." },
+];
 
-export const teaching = [
-  { value: "500+", label: "students taught" },
-  { value: "50+", label: "workshops" },
-  { value: "20+", label: "schools and programs" },
+export const education = [
+  { degree: "MEng, Computer Software Engineering", school: "University of the People", period: "2025 to 2027, in progress" },
+  { degree: "BSc, Artificial Intelligence", school: "Miva Open University", period: "Since 2026, in progress" },
+  { degree: "B.Ed Tech, Science and Technology Education", school: "University of Lagos", period: "2020 to 2025" },
 ];

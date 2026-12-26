@@ -1,5 +1,5 @@
 import { alsoBuilt, projects } from "@/data/portfolio";
-import { Project, Source } from "./Project";
+import { Out, Project } from "./Project";
 
 export const Work = () => (
   <section id="work">
@@ -20,7 +20,7 @@ export const Work = () => (
               {p.image && (
                 <img src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} loading="lazy" className="aspect-[3/2] w-60 rounded-xl object-cover ring-1 ring-fg/15 object-top" />
               )}
-              {p.href && <Source href={p.href} name={p.name} />}
+              {p.href && <Out href={p.href} name={p.name} />}
             </div>
           </article>
         ))}

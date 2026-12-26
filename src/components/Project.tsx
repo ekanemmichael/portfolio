@@ -8,9 +8,9 @@ import { Packet } from "./Packet";
 import { Tilt } from "./Tilt";
 import { Title } from "./Title";
 
-export const Source = ({ href, name }: { href: string; name: string }) => (
+export const Out = ({ href, name, label = "Source" }: { href: string; name: string; label?: string }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-2 font-medium text-flame-text underline-offset-4 hover:underline">
-    Source<span className="sr-only"> for {name}</span> <ArrowUpRight size={17} aria-hidden />
+    {label}<span className="sr-only"> for {name}</span> <ArrowUpRight size={17} aria-hidden />
   </a>
 );
 
@@ -44,7 +44,10 @@ export const Project = ({ project: p }: { project: ProjectData }) => {
           <p className="text-xl font-semibold leading-snug">{p.kind}</p>
           <p className="mt-4 text-[17px] leading-relaxed text-fg/80">{p.summary}</p>
           <p className="mt-6 leading-relaxed text-fg/70">{p.stack}</p>
-          <div className="mt-4"><Source href={p.source} name={p.name} /></div>
+          <div className="mt-4 flex flex-wrap gap-x-7">
+            {p.live && <Out href={p.live} name={p.name} label="Visit site" />}
+            {p.source && <Out href={p.source} name={p.name} />}
+          </div>
         </div>
       </div>
       <div className="mt-10">

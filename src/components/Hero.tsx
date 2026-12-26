@@ -1,3 +1,4 @@
+import { profile } from "@/data/portfolio";
 import { useCanvas } from "@/hooks/useCanvas";
 import { createStream } from "@/lib/stream";
 import { Title } from "./Title";
@@ -13,7 +14,7 @@ export const Hero = () => (
       </p>
       <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
         <a href="#work" className="btn bg-fg text-bg hover:bg-fg/85">See the work</a>
-        <a href="#contact" className="btn border border-fg/40 bg-bg/60 hover:bg-fg/10">Get in touch</a>
+        <a href={profile.cv} download className="btn border border-fg/40 bg-bg/60 hover:bg-fg/10">Download CV</a>
       </div>
     </div>
   </section>
