@@ -16,6 +16,13 @@ The hero animation is in `src/lib/network.ts`. The logo is a 20-frame sprite,
 
 ## Deployment
 
-Every push to `main` is checked, built and deployed to https://ekanem.online by
-`.github/workflows/deploy.yml`. It needs a `CLOUDFLARE_API_TOKEN` repository secret
-with the Cloudflare Pages Edit permission.
+Pushing `main` checks, builds and deploys the commit to https://ekanem.online through
+`.githooks/pre-push`. Set up once per computer:
+
+```sh
+npm install
+npx wrangler login
+git config core.hooksPath .githooks
+```
+
+`npm run deploy` deploys the latest commit without pushing.
