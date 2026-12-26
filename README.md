@@ -13,3 +13,9 @@ screenshot in `src/assets/work/` and add an entry to `projects`.
 
 The hero animation is in `src/lib/network.ts`. The logo is a 20-frame sprite,
 `src/assets/logo-sprite.webp`.
+
+## Deployment
+
+Every push to `main` is checked, built and deployed to https://ekanem.online by
+`.github/workflows/deploy.yml`. It needs a `CLOUDFLARE_API_TOKEN` repository secret
+with the Cloudflare Pages Edit permission.
