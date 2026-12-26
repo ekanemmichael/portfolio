@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    @apply bg-black font-sans text-white antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-10;
+  }
+
+  .wide {
+    font-stretch: 125%;
+    letter-spacing: -0.02em;
+  }
+
+  .display {
+    @apply wide font-extrabold leading-[0.92];
+    letter-spacing: -0.035em;
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center rounded-full px-6 font-semibold transition-colors;
+  }
+}
+
+/* Logo: a 20-frame sprite of the 3D monogram turning from M to E */
+.logo {
+  display: block;
+  aspect-ratio: 1;
+  background: url("./assets/logo-sprite.webp") 0 0 / 2000% 100% no-repeat;
+}
+
+.logo-link .logo {
+  transition: background-position 0.6s steps(19);
+}
+
+.logo-link:hover .logo {
+  background-position: 100% 0;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: max(calc(100svh - 4rem), 680px);
+  background: #000;
+  touch-action: pan-y;
+}
+
+.hero-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-logo {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  width: min(56vw, 250px);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-logo {
+    left: 71%;
+    top: 50%;
+    width: min(30vw, 58svh);
+  }
+}
+
+/* Architecture steps joined by a line, in reading order */
+.pipeline {
+  display: grid;
+  gap: 1.75rem 2rem;
+}
+
+.pipeline li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.pipeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #ff5a1f;
+}
+
+.pipeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 1.25rem;
+  bottom: -2.25rem;
+  width: 2px;
+  background: #ff5a1f;
+}
+
+@media (min-width: 1024px) {
+  .pipeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pipeline li { padding: 1.75rem 0 0; }
+  .pipeline li::before { top: 0; }
+  .pipeline li:not(:last-child)::after { left: 0; right: -2rem; top: 0.3125rem; bottom: auto; width: auto; height: 2px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-logo,
+  .logo-loop {
+    animation: turn 7s steps(19) 1.8s infinite;
+  }
+
+  .hero-logo {
+    animation: bang 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards, turn 7s steps(19) 1.8s infinite;
+  }
+}
+
+@keyframes turn {
+  0%, 36% { background-position: 0 0; }
+  46%, 86% { background-position: 100% 0; }
+  96%, 100% { background-position: 0 0; }
+}
+
+@keyframes bang {
+  from { scale: 0.02; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .logo-link .logo { transition: none; }
+}
