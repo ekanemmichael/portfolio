@@ -37,7 +37,7 @@ export const projects: Project[] = [
     name: "Pulse Earth",
     kind: "Real-time geospatial visualisation",
     summary:
-      "World news as live signals on a WebGL globe. An edge function works around a one-request-per-second API limit, so the client always reads from a warm cache.",
+      "World news as live signals on a WebGL globe. An edge function stays inside a one-request-per-second API limit by refreshing six countries at a time and merging them with the headlines it already has.",
     pipeline: [
       { step: "Ingest", detail: "Edge function rotates through 6 countries per run, throttled to the API rate limit" },
       { step: "Normalise", detail: "Articles geocoded to country and city hotspots" },
